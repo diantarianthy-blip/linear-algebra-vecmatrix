@@ -20,17 +20,19 @@ from PIL import Image, ImageDraw, ImageOps
 # ----------------------------------------------------------------------------
 # Konstanta
 # ----------------------------------------------------------------------------
-PAGE_BG = "#FBF1C7"      # soft butter yellow
-SIDEBAR_BG = "#F5E5A3"
-CARD_BG = "#FFFBEA"      # warm cream for cards and plots
-MUTED = "#5B5333"
+YELLOW = "#FFD60A"        # bright yellow (top of the gradient)
+YELLOW_MID = "#FFE45C"
+YELLOW_PALE = "#FFF5B5"
+NAVY = "#1E3A8A"
+CARD_BG = "#FFFCEB"       # cards and plots: very light yellow tint, keeps text crisp
+MUTED = "#57534E"
 COBALT = "#1D4ED8"
-GRAPHITE = "#2B2A24"
+GRAPHITE = "#1C1917"
 TEAL = "#0F766E"
 AMBER = "#B45309"
 SLATE = "#94A3B8"
-RULE = "#E0CD85"
-GRID = "#F0E5B6"
+RULE = "#E6CF63"
+GRID = "#EFE7C2"
 
 EPS = 1e-12            # threshold for zero vector / zero divisor
 TOL = 1e-9             # comparison tolerance (perpendicular, parallel)
@@ -61,12 +63,23 @@ CSS = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap');
 
-.stApp {{ background: {PAGE_BG}; color: {GRAPHITE}; }}
+.stApp {{
+    background: linear-gradient(165deg, {YELLOW} 0%, {YELLOW_MID} 28%, {YELLOW_PALE} 62%, #FFFFFF 100%) fixed !important;
+    color: {GRAPHITE};
+}}
 .stApp, .stApp p, .stApp label, .stApp input, .stApp button, .stApp li {{
     font-family: 'IBM Plex Sans', system-ui, sans-serif;
 }}
 header[data-testid="stHeader"] {{ background: transparent; }}
-.block-container {{ max-width: 1180px; padding-top: 2.4rem; padding-bottom: 4rem; }}
+.block-container {{
+    max-width: 1180px; margin-top: 1.4rem; margin-bottom: 2rem;
+    padding: 2.2rem 2.4rem 3rem 2.4rem !important;
+    background: rgba(255, 255, 255, 0.95); border: 1px solid {RULE}; border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(120, 90, 0, 0.14);
+}}
+@media (max-width: 640px) {{
+    .block-container {{ margin-top: .4rem; padding: 1.2rem 1rem 2rem 1rem !important; }}
+}}
 
 h1, h2, h3, h4 {{
     font-family: 'Newsreader', Georgia, serif !important;
@@ -75,14 +88,18 @@ h1, h2, h3, h4 {{
 }}
 h1 {{
     font-weight: 700 !important; font-size: 2.35rem !important;
-    border-bottom: 2px solid {GRAPHITE}; padding-bottom: .45rem !important; margin-bottom: .6rem;
+    border-bottom: 4px solid {YELLOW}; padding-bottom: .45rem !important; margin-bottom: .6rem;
 }}
 h3 {{ font-weight: 700 !important; font-size: 1.3rem !important; margin-top: .4rem; }}
 h4 {{ font-weight: 700 !important; font-size: 1.1rem !important; }}
 
-section[data-testid="stSidebar"] {{ background: {SIDEBAR_BG}; border-right: 1px solid {RULE}; }}
+section[data-testid="stSidebar"] {{
+    background: linear-gradient(180deg, {YELLOW} 0%, {YELLOW_MID} 45%, {YELLOW_PALE} 100%) !important;
+    border-right: 1px solid {RULE};
+}}
+section[data-testid="stSidebar"] > div:first-child {{ background: transparent !important; }}
 .brand {{ font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 1.7rem;
-          color: {COBALT}; line-height: 1.1; }}
+          color: {NAVY}; line-height: 1.1; }}
 .brand-sub {{ color: {MUTED}; font-size: .88rem; margin: .25rem 0 1.1rem 0; }}
 
 [class*="st-key-card"] {{
@@ -853,10 +870,10 @@ def load_member_photo(path: str, mtime: float):
 
 def find_photo(rel: str):
     """Locate a member photo. Tries the given path, then the same file name in
-    assets/ and assets/assets/, and common extensions (.jpg, .jpeg, .png)."""
+    assets/, assets/assets/ and the app folder, and common extensions."""
     base = Path(rel)
     stems = [base.with_suffix(ext).name for ext in ("", ".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG")]
-    folders = [BASE_DIR / base.parent, BASE_DIR / "assets", BASE_DIR / "assets" / "assets"]
+    folders = [BASE_DIR / base.parent, BASE_DIR / "assets", BASE_DIR / "assets" / "assets", BASE_DIR]
     for folder in folders:
         for name in stems:
             cand = folder / name
@@ -883,7 +900,7 @@ def render_team() -> None:
                     else:
                         st.markdown(
                             f"<div style='aspect-ratio:1;display:flex;align-items:center;justify-content:center;"
-                            f"background:#FBE9A6;border:1px solid {RULE};color:{COBALT};"
+                            f"background:#FFE45C;border:1px solid {RULE};color:{COBALT};"
                             f"font-family:Newsreader,Georgia,serif;font-weight:700;font-size:2.6rem;'>"
                             f"{initials(m['name'])}</div>", unsafe_allow_html=True)
                     st.markdown(f"**{m['name']}**")
