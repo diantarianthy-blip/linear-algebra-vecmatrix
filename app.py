@@ -47,6 +47,7 @@ BASE_DIR = Path(__file__).resolve().parent
 # Put the photos in the "assets" folder (next to app.py). If a photo file is
 # missing, a box with the initials is shown instead.
 GROUP_NAME = "Group 8"
+CLASS_NAME = "Class 4"
 MEMBERS = [
     {"name": "Diant Eka Arianthy", "id": "004202500027", "photo": "assets/member1.jpeg"},
     {"name": "Nadzifa Khaerunnisa", "id": "004202500121", "photo": "assets/member2.jpg"},
@@ -961,7 +962,7 @@ def page_home() -> None:
 
 def page_group() -> None:
     st.title("Our Group")
-    st.markdown(f"**{GROUP_NAME}** · Linear Algebra Final Project")
+    st.markdown(f"**{GROUP_NAME}** · **{CLASS_NAME}** · Linear Algebra Final Project")
     st.markdown("### Members")
     render_team()
 
