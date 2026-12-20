@@ -50,7 +50,7 @@ GROUP_NAME = "Group 8"
 MEMBERS = [
     {"name": "Diant Eka Arianthy", "id": "004202500027", "photo": "assets/member1.jpeg"},
     {"name": "Nadzifa Khaerunnisa", "id": "004202500121", "photo": "assets/member2.jpg"},
-    {"name": "Stefanus Bornok Pavel Simbolon", "id": "004202500121", "photo": "assets/member3.jpg"},
+    {"name": "Stefanus Bornok Pavel Simbolon", "id": "004202500058", "photo": "assets/member3.jpg"},
 ]
 # -----------------------------------------------------------------------------
 
